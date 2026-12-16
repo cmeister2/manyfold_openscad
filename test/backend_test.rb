@@ -83,7 +83,9 @@ class OpenscadBackendTest < Minitest::Test
     session.get(slice_url)
     assert_equal 200, session.response.status
     document = Nokogiri::HTML(session.response.body)
-    assert document.at_css("iframe[src='/applications/kiri']"), "The host must serve its real Kiri:Moto component"
+    frame = document.at_css("iframe#kiri-moto-frame[src]")
+    refute_nil frame, "The host must serve its real Kiri:Moto component"
+    assert_equal "#{session.request.base_url}/applications/kiri", URI.join(session.request.url, frame["src"]).to_s
     assert_equal variant.model_file.public_id, document.at_css("[data-kiri-moto-source-file-id-value]")["data-kiri-moto-source-file-id-value"]
 
     session = browser(@users[1])

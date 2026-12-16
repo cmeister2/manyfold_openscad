@@ -133,7 +133,7 @@ test("saved customizer STL opens the host Kiri:Moto slicer", async ({page}, info
   await expect(sliceLink).toBeVisible();
   await sliceLink.click();
   const slicer = page.frameLocator("#kiri-moto-frame");
-  await expect(page.locator("#kiri-moto-frame")).toHaveAttribute("src", "/applications/kiri");
+  await expect(page.locator("#kiri-moto-frame")).toHaveJSProperty("src", new URL("/applications/kiri", page.url()).href);
   await expect(slicer.locator("#app")).toBeVisible({timeout: 45000});
   await page.screenshot({path: info.outputPath("saved-stl-slicer.png"), fullPage: true});
 });
