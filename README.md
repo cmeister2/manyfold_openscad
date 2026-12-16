@@ -78,7 +78,7 @@ The loader leaves existing example files alone. Development data stays in the Do
 
 ## Development
 
-You'll need Node 24.15+ and Python 3. Docker provides Ruby and Manyfold; you don't need to install OpenSCAD separately.
+You'll need Node 26.13+ and Python 3. Docker provides Ruby and Manyfold; you don't need to install OpenSCAD separately.
 
 ```sh
 npm ci --ignore-scripts
